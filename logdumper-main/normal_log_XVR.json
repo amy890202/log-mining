@@ -1,0 +1,164 @@
+{
+  "version": true,
+  "size": 500,
+  "sort": [
+    {
+      "@serverTimestamp": {
+        "order": "desc",
+        "unmapped_type": "boolean"
+      }
+    }
+  ],
+  "aggs": {
+    "2": {
+      "date_histogram": {
+        "field": "@serverTimestamp",
+        "fixed_interval": "30m",
+        "time_zone": "Asia/Taipei",
+        "min_doc_count": 1
+      }
+    }
+  },
+  "stored_fields": [
+    "*"
+  ],
+  "script_fields": {},
+  "docvalue_fields": [
+    {
+      "field": "@interval.end",
+      "format": "date_time"
+    },
+    {
+      "field": "@interval.start",
+      "format": "date_time"
+    },
+    {
+      "field": "@serverTimestamp",
+      "format": "date_time"
+    },
+    {
+      "field": "@timestamp",
+      "format": "date_time"
+    },
+    {
+      "field": "account.timestamp",
+      "format": "date_time"
+    },
+    {
+      "field": "sync_timestamp",
+      "format": "date_time"
+    },
+    {
+      "field": "winlog.event_data.DeviceTime",
+      "format": "date_time"
+    },
+    {
+      "field": "winlog.event_data.NewTime",
+      "format": "date_time"
+    },
+    {
+      "field": "winlog.event_data.OldTime",
+      "format": "date_time"
+    },
+    {
+      "field": "winlog.event_data.PreviousTime",
+      "format": "date_time"
+    },
+    {
+      "field": "winlog.event_data.StartTime",
+      "format": "date_time"
+    },
+    {
+      "field": "winlog.event_data.StopTime",
+      "format": "date_time"
+    }
+  ],
+  "_source": {
+    "excludes": []
+  },
+  "query": {
+    "bool": {
+      "must": [],
+      "filter": [
+        {
+          "match_all": {}
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "match_phrase": {
+                  "event.code": "4624"
+                }
+              },
+              {
+                "match_phrase": {
+                  "event.code": "4625"
+                }
+              },
+              {
+                "match_phrase": {
+                  "event.code": "5156"
+                }
+              },
+              {
+                "match_phrase": {
+                  "event.code": "5157"
+                }
+              },
+              {
+                "match_phrase": {
+                  "event.code": "5158"
+                }
+              },
+              {
+                "match_phrase": {
+                  "event.code": "3"
+                }
+              },
+              {
+                "match_phrase": {
+                  "event.code": "4798"
+                }
+              },
+              {
+                "match_phrase": {
+                  "event.code": "1"
+                }
+              },
+              {
+                "match_phrase": {
+                  "event.code": "5145"
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "range": {
+            "@serverTimestamp": {
+              "gte": "2023-11-01T16:00:00.000Z",
+              "lte": "2023-11-02T16:00:00.000Z",
+              "format": "strict_date_optional_time"
+            }
+          }
+        }
+      ],
+      "should": [],
+      "must_not": []
+    }
+  },
+  "highlight": {
+    "pre_tags": [
+      "@opensearch-dashboards-highlighted-field@"
+    ],
+    "post_tags": [
+      "@/opensearch-dashboards-highlighted-field@"
+    ],
+    "fields": {
+      "*": {}
+    },
+    "fragment_size": 2147483647
+  }
+}

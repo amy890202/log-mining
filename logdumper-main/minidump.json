@@ -1,0 +1,125 @@
+{
+    "version": true,
+    "size": 500,
+    "sort": [
+      {
+        "@serverTimestamp": {
+          "order": "desc",
+          "unmapped_type": "boolean"
+        }
+      }
+    ],
+    "aggs": {
+      "2": {
+        "date_histogram": {
+          "field": "@serverTimestamp",
+          "fixed_interval": "30s",
+          "time_zone": "Asia/Taipei",
+          "min_doc_count": 1
+        }
+      }
+    },
+    "stored_fields": [
+      "*"
+    ],
+    "script_fields": {},
+    "docvalue_fields": [
+      {
+        "field": "@interval.end",
+        "format": "date_time"
+      },
+      {
+        "field": "@interval.start",
+        "format": "date_time"
+      },
+      {
+        "field": "@serverTimestamp",
+        "format": "date_time"
+      },
+      {
+        "field": "@timestamp",
+        "format": "date_time"
+      },
+      {
+        "field": "account.timestamp",
+        "format": "date_time"
+      },
+      {
+        "field": "sync_timestamp",
+        "format": "date_time"
+      },
+      {
+        "field": "winlog.event_data.DeviceTime",
+        "format": "date_time"
+      },
+      {
+        "field": "winlog.event_data.NewTime",
+        "format": "date_time"
+      },
+      {
+        "field": "winlog.event_data.OldTime",
+        "format": "date_time"
+      },
+      {
+        "field": "winlog.event_data.PreviousTime",
+        "format": "date_time"
+      },
+      {
+        "field": "winlog.event_data.StartTime",
+        "format": "date_time"
+      },
+      {
+        "field": "winlog.event_data.StopTime",
+        "format": "date_time"
+      }
+    ],
+    "_source": {
+      "excludes": []
+    },
+    "query": {
+      "bool": {
+        "must": [],
+        "filter": [
+          {
+            "match_all": {}
+          },
+          {
+            "match_phrase": {
+              "interfaces.IPv4": "192.168.1.30"
+            }
+          },
+          {
+            "range": {
+              "@timestamp": {
+                "gte": "2023-09-21T11:16:00.000+08:00",
+                "lt": "2023-09-21T11:20:00.000+08:00"
+              }
+            }
+          },
+          {
+            "range": {
+              "@serverTimestamp": {
+                "gte": "2024-04-10T07:27:03.185Z",
+                "lte": "2024-04-10T07:42:03.185Z",
+                "format": "strict_date_optional_time"
+              }
+            }
+          }
+        ],
+        "should": [],
+        "must_not": []
+      }
+    },
+    "highlight": {
+      "pre_tags": [
+        "@opensearch-dashboards-highlighted-field@"
+      ],
+      "post_tags": [
+        "@/opensearch-dashboards-highlighted-field@"
+      ],
+      "fields": {
+        "*": {}
+      },
+      "fragment_size": 2147483647
+    }
+  }
